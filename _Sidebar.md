@@ -1,1 +1,13 @@
-Menu
+#### Menu:
+ * ListType:
+   * Map
+   * Foreach
+   * FilterAll
+   * FilterFirst
+   * FilterLast
+   * Join
+   * Reverse
+ * MapTye:
+   * Map
+   * Foreach
+   * FilterAll
