@@ -39,4 +39,4 @@ Result of execution
 $ go run main.go 
 ????
 ```
-[Try this example](https://play.golang.org/p/QBfxJHaJDL0)
+[Try this example](https://play.golang.org/p/NjT0BBG3Hy2)
