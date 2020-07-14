@@ -28,4 +28,4 @@ Result of execution
 $ go run main.go default  ->[Alvaro Sofia Mon Lore]
 Inverted ->Alvaro- (♥) -Sofia- (♥) -Mon- (♥) -Lore
 ```
-[Try this example](https://play.golang.org/p/qNkqUSUjsjb)
+[Try this example](https://play.golang.org/p/6mh9jtwgcpX)
