@@ -30,7 +30,7 @@ func main() {
 
 var filterChildren col.FnFilterList = func(item interface{}) bool {
 	user := item.(user)
-	return user.name != "mon"	
+	return user.name != "Mon"	
 }
 ```
 Result of execution
