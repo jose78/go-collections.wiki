@@ -37,6 +37,6 @@ Result of execution
 
 ```bash
 $ go run main.go 
-????
+[{Alvaro 6 1} {Sofia 3 2}]
 ```
 [Try this example](https://play.golang.org/p/NjT0BBG3Hy2)
