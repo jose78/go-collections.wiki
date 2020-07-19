@@ -4,7 +4,9 @@ FilterFirst method finds the first ocurrence in a collection that matches with t
  * Parameters:
     * FnFilterList - this type define the structure the function to implement if you want to filter the List
  * Returns:
-    1. ListType with all elements matched.
+    1. Element matched, if there aren't any ocurrence the value will be nil.
+    2. Int value that represent the possition of this element, if there aren't any ocurrence the value will be -1.
+    3. If any error is produced it will be stored here.
 
 ```go
 package main
