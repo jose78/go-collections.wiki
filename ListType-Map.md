@@ -40,7 +40,7 @@ func main() {
 
 	_, err = newList.Map(mapperUserWithFails)
 	if err != nil {
-		fmt.Printf("Error %v\n", err)
+		fmt.Printf("----- > Error %v\n", err)
 	}
 
 	resultsMap, err := newList.Map(mapperToGenerateMap)
@@ -64,7 +64,7 @@ var mapperToGenerateMap col.FnMapperList = func(mapper interface{}, index int) (
 }
 
 var mapperUserWithFails col.FnMapperList = func(item interface{}, index int) (key, value interface{}) {
-	panic(fmt.Errorf("This is a Dummy fail -> %v", item))
+	panic(fmt.Errorf("**** This is a Dummy fail -> %v", item))
 }
 ```
 Result of execution
@@ -72,5 +72,9 @@ Result of execution
 ```bash
 $ go run main.go 
 [Alvaro Sofia]
+Recovered in f **** This is a Dummy fail -> {Alvaro 6 1}
+ERROR: **** This is a Dummy fail -> {Alvaro 6 1}----- > Error **** This is a Dummy fail -> {Alvaro 6 1}
+map[0:Alvaro 1:Sofia]
+
 ```
-[Try this example](https://play.golang.org/p/ZHENsnRbRyl)
+[Try this example](https://play.golang.org/p/Xpv9CBNiK5M)
