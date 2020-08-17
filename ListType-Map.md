@@ -2,9 +2,11 @@
 Map function iterates through a ListType, converting each element into a new value using the function as the transformer.
 
  * Parameters:
-    * FnMapperList - define how you should implement a correct mapper for Listype
+    * FnMapperList - define how you should implement a correct mapper for Listype. There are two ways of execution:
+         1. Return a tuple of key, value... This opstion will generate a Map
+         2. Return a simple value... This option will generate a List
  * Returns:
-    1. ListType with the result of each execution.
+    1. ListType or MaptType with the result of each execution.
     2. If there any kind of error, it will intercepted and returned in this variable.
 
 
@@ -13,6 +15,7 @@ package main
 
 import (
 	"fmt"
+
 	col "github.com/jose78/go-collection/collections"
 )
 
@@ -23,19 +26,46 @@ type user struct {
 }
 
 func main() {
-	newList := col.GenerateList(user{"Alvaro", 6, 1}, user{"Sofia", 3, 2})
-	results, err := newList.Map(mapperLst)
+
+	var listUsers []interface{}
+	listUsers = append(listUsers, user{"Alvaro", 6, 1})
+	listUsers = append(listUsers, user{"Sofia", 3, 2})
+
+	newList := col.ParseList(listUsers...)
+	resultsList, err := newList.Map(mapperToGenerateList)
 	if err != nil {
 		fmt.Printf("Error %v", err)
 	}
-	fmt.Println(results)
+	fmt.Println(resultsList)
+
+	_, err = newList.Map(mapperUserWithFails)
+	if err != nil {
+		fmt.Printf("Error %v\n", err)
+	}
+
+	resultsMap, err := newList.Map(mapperToGenerateMap)
+	if err != nil {
+		fmt.Printf("Error %v", err)
+	}
+	fmt.Println(resultsMap)
+
 }
 
-var mapperLst col.FnMapperList = func(mapper interface{}, index int) interface{} {
+var mapperToGenerateList col.FnMapperList = func(mapper interface{}, index int) (key, value interface{}) {
 	user1Item := mapper.(user)
-	return user1Item.name
+	value = user1Item.name
+	return
 }
 
+var mapperToGenerateMap col.FnMapperList = func(mapper interface{}, index int) (key, value interface{}) {
+	value = mapper.(user).name
+	key = index
+	return
+}
+
+var mapperUserWithFails col.FnMapperList = func(item interface{}, index int) (key, value interface{}) {
+	panic(fmt.Errorf("This is a Dummy fail -> %v", item))
+}
 ```
 Result of execution
 
@@ -43,4 +73,4 @@ Result of execution
 $ go run main.go 
 [Alvaro Sofia]
 ```
-[Try this example](https://play.golang.org/p/kOca63MsrIc)
+[Try this example](https://play.golang.org/p/ZHENsnRbRyl)
