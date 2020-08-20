@@ -22,7 +22,7 @@ type user struct {
 }
 
 func main() {
-	newList := col.GenerateList(user{"Alvaro", 6, 1}, user{"Sofia", 3, 2})
+	newList := col.ListType{user{"Alvaro", 6, 1}, user{"Sofia", 3, 2}}
 	newList = append(newList, user{"Mon", 0, 3})
 	result := newList.FilterAll(filterChildren)
 	fmt.Printf("Result: %v", result )	
@@ -32,6 +32,8 @@ var filterChildren col.FnFilterList = func(item interface{}) bool {
 	user := item.(user)
 	return user.name != "Mon"	
 }
+
+
 ```
 Result of execution
 
@@ -39,4 +41,4 @@ Result of execution
 $ go run main.go 
 [{Alvaro 6 1} {Sofia 3 2}]
 ```
-[Try this example](https://play.golang.org/p/NjT0BBG3Hy2)
+[Try this example](https://play.golang.org/p/PXAPqrHP4Ss)
