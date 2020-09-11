@@ -24,7 +24,7 @@ type user struct {
 }
 
 func main() {
-	newList := col.GenerateList(user{"Alvaro", 6, 1}, user{"Sofia", 3, 2})
+	newList := col.ListType{user{"Alvaro", 6, 1}, user{"Sofia", 3, 2}}
 	newList = append(newList, user{"empty", 2, 3})
 	newList = append(newList, user{"empty", 1, 3})
 	newList = append(newList, user{"empty", 0, 3})
@@ -46,4 +46,4 @@ Result of execution
 $ go run main.go 
 Result: {empty 0 3} in 4º possition
 ```
-[Try this example](https://play.golang.org/p/11HfW78xati)
+[Try this example](https://play.golang.org/p/dJ72BHkRvLR)
