@@ -24,10 +24,10 @@ type user struct {
 }
 
 func main() {
-	newList := col.GenerateList(user{"Alvaro", 6, 1}, user{"Sofia", 3, 2})
-	newList = append(newList, user{"empty", 0, 3})
-	newList = append(newList, user{"empty", 0, 3})
-	newList = append(newList, user{"empty", 0, 3})
+	newList := col.ListType{user{"Alvaro", 6, 1}, user{"Sofia", 3, 2}}
+	newList = append(newList, user{"empty1", 0, 3})
+	newList = append(newList, user{"empty2", 0, 3})
+	newList = append(newList, user{"empty3", 0, 3})
 	result,index, err := newList.FilterFirst(filterChildren)
 	if err != nil{
 		fmt.Println("Error!!!")
@@ -37,7 +37,7 @@ func main() {
 
 var filterChildren col.FnFilterList = func(item interface{}) bool {
 	user := item.(user)
-	return user.name == "empty"	
+	return user.name == "empty2"	
 }
 ```
 Result of execution
@@ -46,4 +46,4 @@ Result of execution
 $ go run main.go 
 Result: {empty 0 3} in 2º possition
 ```
-[Try this example](https://play.golang.org/p/5KyQ1ODpcw__3)
+[Try this example](https://play.golang.org/p/Vqe0QLJ37fG)
